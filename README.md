@@ -71,6 +71,30 @@ GitHub Pages or a raw GitHub URL can host the README, assets, and a static board
 
 GitHub Pages 或 GitHub raw 地址可以承载 README、图片和静态看板外壳，但不能运行本项目的 `/mcp` 端点和 D1 看板逻辑，因为 GitHub Pages 是静态托管。推荐架构是 **GitHub 仓库 → 自动部署 → Cloudflare Worker + D1 → 自有域名**。本仓库已经采用 Cloudflare Worker 结构，独立部署时仍需加入由你控制的身份认证层，替代 ChatGPT Site 提供的 `oai-authenticated-user-*` 请求头。不要把共享数据库 Token 写进仓库或客户端配置。
 
+### 0.2 从企业账号迁移到个人账号 / Moving from an enterprise account to a personal account
+
+Sites 的所有权转移只支持给同一工作区中的另一个活跃成员。把账号换成独立的个人工作区时，应按迁移处理，而不能假设原 Site 或原插件 ID 会跟随账号移动。当前版本的 Plugin Creator 元数据显示为 `scope=USER`，属于创建它的账号。
+
+1. 先保留企业账号中的 Site 和插件在线，不要先删除或停用。
+2. 从旧账号下载插件 ZIP，保留 GitHub 仓库作为源码副本。
+3. 登录个人账号，用本仓库创建新的 Site，并重新导入插件 ZIP。
+4. 在个人账号中把插件绑定到新的 Site，然后重新安装和验证 MCP。
+5. 单独导出旧 Site 的 D1 数据，再导入新 Site。任务、成员和历史消息不在 GitHub 源码中，也不会随 ZIP 自动迁移。
+6. 验证新的 `/mcp` 端点后，再把客户端配置切换到个人账号的新地址。
+
+这样会生成新的 Site URL、项目 ID 和插件 ID。GitHub 仓库可以保持不变，企业账号中的旧 Site 和旧插件也可以继续作为回滚入口。
+
+Site ownership transfer is limited to another active member of the same workspace. When the destination is a separate personal workspace, treat the move as a migration instead of assuming that the old Site or plugin ID follows the account. Plugin Creator currently reports this release as `scope=USER`, owned by its creating account.
+
+1. Keep the enterprise Site and plugin online until the new release is verified.
+2. Download the old plugin ZIP and keep the GitHub repository as the source backup.
+3. Sign in to the personal account, create a new Site from this repository, and import the ZIP again.
+4. Bind the plugin to the new Site, then reinstall and verify MCP.
+5. Export the old Site's D1 data and import it separately. Tasks, members, and message history are runtime data, so they are not in GitHub and do not move with a plugin ZIP.
+6. Switch client configurations only after the new `/mcp` endpoint passes verification.
+
+The migration creates a new Site URL, project ID, and plugin ID. The GitHub repository can stay the same, while the enterprise Site and plugin remain available as a rollback path.
+
 ### 1. Codex
 
 **中文**

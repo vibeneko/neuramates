@@ -19,6 +19,32 @@ GitHub Pages is suitable for static documentation and assets. It cannot execute 
 
 GitHub Pages 适合托管静态文档和资源，不能执行 `/mcp` 端点或 D1 看板。长期部署建议把本仓库连接到 Cloudflare Worker 和 D1 数据库，再绑定你自己控制的域名。当前源码已经按 Cloudflare Workers 结构组织。独立部署需要增加自己的认证层，因为 ChatGPT Sites 目前负责注入 `oai-authenticated-user-*` 请求头。
 
+## Moving from an enterprise account to a personal account / 从企业账号迁移到个人账号
+
+Sites ownership transfer is limited to another active member of the same workspace. A separate personal workspace requires a new Site and a new plugin installation. The current Plugin Creator metadata reports this release as `scope=USER`, so it belongs to the creating account rather than being a workspace-owned plugin.
+
+Sites 所有权转移只支持同一工作区中的另一个活跃成员。独立个人工作区需要重新创建 Site 并重新安装插件。当前 Plugin Creator 元数据显示本版本是 `scope=USER`，属于创建它的账号，不是工作区插件。
+
+Recommended sequence / 推荐顺序
+
+1. Keep the enterprise Site online and download the old plugin ZIP.
+2. Keep this GitHub repository as the source backup.
+3. Sign in to the personal account and create a new Site from the repository.
+4. Import the ZIP as a new personal plugin and bind it to the new Site.
+5. Export and import D1 data separately if tasks, members, or message history must be preserved.
+6. Verify the new MCP URL before changing client configurations.
+
+1. 保持企业账号的 Site 在线并下载旧插件 ZIP。
+2. 保留本 GitHub 仓库作为源码备份。
+3. 登录个人账号，从仓库创建新的 Site。
+4. 把 ZIP 作为新的个人插件导入，并绑定到新的 Site。
+5. 如果需要保留任务、成员和历史消息，单独执行 D1 数据导出和导入。
+6. 验证新的 MCP 地址后，再修改各客户端配置。
+
+The copy gets a new Site URL, project ID, and plugin ID. A ZIP import does not carry over the original plugin audience, public URL, or ongoing updates.
+
+复制后的版本会得到新的 Site URL、项目 ID 和插件 ID。ZIP 导入不会携带原插件的受众、公开地址或后续自动更新关系。
+
 ## Codex
 
 中文
