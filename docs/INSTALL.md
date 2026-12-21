@@ -9,6 +9,16 @@ Board: https://neuramates.anna-edwards-4916.chatgpt.site
 MCP:   https://neuramates.anna-edwards-4916.chatgpt.site/mcp
 ```
 
+## Hosting durability / 托管耐久性
+
+The `chatgpt.site` address is tied to the ChatGPT Site owner and workspace. It is useful for the ChatGPT-native release, but it should not be treated as the only long-term production address. If the account loses access to Sites or the workspace removes the owner, OpenAI does not promise that the address remains available forever.
+
+`chatgpt.site` 地址依赖 ChatGPT Site 的所有者和工作区。它适合 ChatGPT 原生版本，但不建议作为唯一的长期生产地址。如果账号失去 Sites 权限，或工作区移除所有者，OpenAI 没有承诺该地址会永久可用。
+
+GitHub Pages is suitable for static documentation and assets. It cannot execute the `/mcp` endpoint or the D1-backed board. For a durable deployment, connect this GitHub repository to a Cloudflare Worker and D1 database, then attach a domain controlled by you. The current source is already shaped for Cloudflare Workers. A standalone deployment must add its own authentication layer because ChatGPT Sites currently supplies the `oai-authenticated-user-*` headers.
+
+GitHub Pages 适合托管静态文档和资源，不能执行 `/mcp` 端点或 D1 看板。长期部署建议把本仓库连接到 Cloudflare Worker 和 D1 数据库，再绑定你自己控制的域名。当前源码已经按 Cloudflare Workers 结构组织。独立部署需要增加自己的认证层，因为 ChatGPT Sites 目前负责注入 `oai-authenticated-user-*` 请求头。
+
 ## Codex
 
 中文

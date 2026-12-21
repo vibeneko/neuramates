@@ -61,6 +61,16 @@ Board    https://neuramates.anna-edwards-4916.chatgpt.site
 MCP      https://neuramates.anna-edwards-4916.chatgpt.site/mcp
 ```
 
+### 0.1 托管耐久性 / Hosting durability
+
+当前地址是 ChatGPT Site 地址。它适合快速发布和 ChatGPT 原生登录，但站点的发布权限、身份注入和运行时都依赖创建它的 ChatGPT 账号或工作区。账号失效、套餐不再提供 Sites，或工作区移除成员时，官方没有承诺该地址会永久保留。需要长期运营时，应把 GitHub 仓库作为唯一源码，再把后端部署到自己控制的 Cloudflare Worker、Vercel、Render 或其他持久化平台，并绑定自己的域名。ChatGPT Site 可以继续作为 ChatGPT 内的备用入口。
+
+The current URL is a ChatGPT Site URL. It is convenient for a fast release and native ChatGPT sign-in, while publishing permissions, identity headers, and runtime remain tied to the ChatGPT account or workspace that owns the Site. OpenAI does not promise permanent retention if that account loses access, the plan no longer includes Sites, or the workspace removes the owner. For a durable public release, keep GitHub as the source of truth and deploy the backend to infrastructure you control, such as a Cloudflare Worker, Vercel, Render, or another persistent host with your own domain. The ChatGPT Site can remain as an optional ChatGPT-native entry point.
+
+GitHub Pages or a raw GitHub URL can host the README, assets, and a static board shell. They cannot run this project's `/mcp` endpoint or its D1-backed board logic because GitHub Pages is static hosting. The recommended architecture is **GitHub repository → automatic deploy → Cloudflare Worker + D1 → custom domain**. This repository already uses the Cloudflare Worker shape, but a standalone deployment still needs an owner-controlled authentication layer to replace the `oai-authenticated-user-*` headers supplied by ChatGPT Sites. Do not publish a shared database token in the repository or in client configuration.
+
+GitHub Pages 或 GitHub raw 地址可以承载 README、图片和静态看板外壳，但不能运行本项目的 `/mcp` 端点和 D1 看板逻辑，因为 GitHub Pages 是静态托管。推荐架构是 **GitHub 仓库 → 自动部署 → Cloudflare Worker + D1 → 自有域名**。本仓库已经采用 Cloudflare Worker 结构，独立部署时仍需加入由你控制的身份认证层，替代 ChatGPT Site 提供的 `oai-authenticated-user-*` 请求头。不要把共享数据库 Token 写进仓库或客户端配置。
+
 ### 1. Codex
 
 **中文**
