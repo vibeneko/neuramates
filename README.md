@@ -33,9 +33,10 @@ The first release uses 12 base pixel characters. Names are mapped deterministica
 - Package name `neuramates`
 - Release version `1.0.0`
 - Site `https://neuramates.anna-edwards-4916.chatgpt.site`
-- Source repository `https://github.com/vibeneko/pixel-guild`
+- Source repository `https://github.com/vibeneko/neuramates`
 
 The `.app.json` file is filled with the verified Site App ID after the first successful private deployment.
+
 
 
 
