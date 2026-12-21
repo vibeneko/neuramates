@@ -49,8 +49,8 @@ function Brief({ zh, close, models }: { zh: boolean; close: () => void; models: 
   const t = (cn: string, en: string) => (zh ? cn : en);
   const [text, set] = useState(
     t(
-      "使用 Pixel Guild，先列出所有可选子代理模型。只读检查本项目的构建流程、关键页面和发布文档。根据本次目标与依赖确定工作组，每组登记一个线程。逐人点名派工，并行执行，独立验收，按真实进展更新云端看板并返回链接。",
-      "Use Pixel Guild. List all available agent models before launch. Review the build, key pages and release notes without editing the project. Form groups based on the goal and dependencies. Register one thread per group, address each worker individually, run independent work in parallel and verify separately. Update the cloud board with real progress and return its URL.",
+      "使用 NeuraMates，先列出所有可选子代理模型。只读检查本项目的构建流程、关键页面和发布文档。根据本次目标与依赖确定工作组，每组登记一个线程。逐人点名派工，并行执行，独立验收，按真实进展更新云端看板并返回链接。",
+      "Use NeuraMates. List all available agent models before launch. Review the build, key pages and release notes without editing the project. Form groups based on the goal and dependencies. Register one thread per group, address each worker individually, run independent work in parallel and verify separately. Update the cloud board with real progress and return its URL.",
     ),
   );
   const [worker, setWorker] = useState("");
@@ -96,8 +96,8 @@ function Brief({ zh, close, models }: { zh: boolean; close: () => void; models: 
         </div>
         <p>
           {t(
-            "在 Codex 会话选择「Pixel Guild」，发送下方指令。",
-            "Select Pixel Guild in your Codex conversation and send the prompt below.",
+            "在 Codex 会话选择「NeuraMates」，发送下方指令。",
+            "Select NeuraMates in your Codex conversation and send the prompt below.",
           )}
         </p>
         <div className="modeChoice" role="group" aria-label={t("协作方式","Workflow")}>
@@ -492,4 +492,5 @@ export default function Dashboard({initial, bridge}: {
     </div>
   );
 }
+
 

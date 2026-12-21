@@ -25,3 +25,4 @@ export const events = sqliteTable(
     index("recent_events").on(t.owner, t.stamp),
   ],
 );
+

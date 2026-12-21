@@ -143,3 +143,4 @@ export default function GraphPrompt({ post, zh }: { post: Post; zh: boolean }) {
     </article>
   );
 }
+

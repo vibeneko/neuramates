@@ -179,3 +179,4 @@ export default function Network({board,zh,onMember}:Props) {
     {last&&<GraphPrompt post={last} zh={zh}/>}
   </div>;
 }
+

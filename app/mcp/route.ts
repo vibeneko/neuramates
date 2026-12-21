@@ -3,15 +3,15 @@ import { service, toolsList, explain } from "@/lib/swarm";
 import html from "../../work/board.html?raw";
 
 const resource = {
-  uri: "ui://pixel-guild/board-v1-0-0",
-  name: "Pixel Guild",
+  uri: "ui://neuramates/board-v1-0-0",
+  name: "NeuraMates",
   mimeType: "text/html;profile=mcp-app",
 };
 // A pinned Codex side tab can outlive multiple releases. Echo the requested
 // URI, but always serve the current self-contained board.
 const boardUris = new Set([
   resource.uri,
-  "ui://pixel-guild/board-v1-0-0",
+  "ui://neuramates/board-v1-0-0",
   "ui://swarm/board-v3-1-1",
   "ui://swarm/board-v3-graph",
   "ui://swarm/board-v3",
@@ -22,7 +22,7 @@ const boardUris = new Set([
 const resourcePolicy = { resultType: "complete", ttlMs: 0, cacheScope: "private" };
 const discoveryPolicy = { ...resourcePolicy, ttlMs: 60_000 };
 const info = {
-  serverInfo: { name: "pixel-guild", version: "1.0.0" },
+  serverInfo: { name: "neuramates", version: "1.0.0" },
   capabilities: { tools: {}, resources: {} },
 };
 export async function POST(req: Request) {
@@ -92,7 +92,7 @@ export async function POST(req: Request) {
       const error = (text: string) =>
         ok({ resultType: "complete", isError: true, content: [{ type: "text", text }] });
       const owner = req.headers.get("oai-authenticated-user-id");
-      if (!owner || !env.DB) return error("请登录并连接 Pixel Guild 插件");
+      if (!owner || !env.DB) return error("请登录并连接 NeuraMates 插件");
       if (req.headers.get("sec-fetch-site") === "cross-site")
         return error("请从插件访问");
       try {
@@ -120,5 +120,6 @@ export async function POST(req: Request) {
       return fail(-32601, "Method not found");
   }
 }
+
 
 

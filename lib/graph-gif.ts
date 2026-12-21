@@ -214,3 +214,4 @@ export async function exportGraphGif({ count, render, progress, signal }: Option
     canvas.width = canvas.height = 0;
   }
 }
+

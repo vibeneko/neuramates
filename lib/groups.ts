@@ -162,3 +162,4 @@ export function activityFor(board: Board, zh: boolean, owner = "") {
     awaiting: tasks.filter((a) => a.who === "coordinator").length,
   };
 }
+

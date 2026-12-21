@@ -1,11 +1,11 @@
 ---
-name: pixel-guild
-description: Use when a coding task needs Pixel Guild to coordinate agents, record handoffs, inspect progress, or review an acceptance report on the shared pixel-town board.
+name: neuramates
+description: Use when a coding task needs NeuraMates to coordinate agents, record handoffs, inspect progress, or review an acceptance report on the shared pixel-town board.
 ---
 
-# Pixel Guild
+# NeuraMates
 
-Use the Pixel Guild MCP server together with the host's native agent controls. The board records coordination state and messages. The host starts, stops, and steers agents.
+Use the NeuraMates MCP server together with the host's native agent controls. The board records coordination state and messages. The host starts, stops, and steers agents.
 
 ## Start a task
 
@@ -28,3 +28,4 @@ Ask each member for a concise report with files changed, checks run, and remaini
 The board keeps the stable Swarm MCP tool names for compatibility: `swarm_start`, `swarm_post`, `swarm_read`, `swarm_status`, `swarm_wait`, `swarm_show`, `swarm_list`, `swarm_add`, `swarm_steer`, and `swarm_cancel`.
 
 Never place credentials, tokens, or private keys in board messages. If a login, two-step verification, captcha, or locked screen appears, hand control back to the user.
+

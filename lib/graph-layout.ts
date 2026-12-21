@@ -94,3 +94,4 @@ export function clipLabel(value:string,length:number) {
   const chars=Array.from(value);
   return chars.length>length ? chars.slice(0,Math.max(1,length-1)).join("")+"…" : value;
 }
+

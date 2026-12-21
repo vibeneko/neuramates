@@ -81,3 +81,4 @@
   .sg-live {padding:0 3px}
 }
 .sg-canvas[data-paused=true] :is(.sg-wait,.sg-awake .bee,.sg-awake .bee-wing) {animation-play-state:paused}
+

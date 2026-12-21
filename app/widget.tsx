@@ -76,9 +76,9 @@ window.addEventListener("message", ({ source, data: m }) => {
     else item.resolve(m.result);
   }
 });
-root.render(<p className="start">正在连接 Pixel Guild…</p>);
+root.render(<p className="start">正在连接 NeuraMates…</p>);
 rpc("ui/initialize", {
-  appInfo: { name: "pixel-guild", version: "1.0.0" },
+  appInfo: { name: "neuramates", version: "1.0.0" },
   appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
   protocolVersion: "2026-01-26",
 })
@@ -116,7 +116,7 @@ rpc("ui/initialize", {
         if (!received && !closed) mount(value);
       } catch {
         if (!received && !closed)
-          root.render(<p className="start">请连接 Pixel Guild 后重新打开看板。</p>);
+          root.render(<p className="start">请连接 NeuraMates 后重新打开看板。</p>);
       }
     }, 2500);
   })
@@ -124,4 +124,5 @@ rpc("ui/initialize", {
     if (!received && !closed)
       root.render(<p className="start">请在支持 MCP Apps 的会话中打开看板。</p>);
   });
+
 

@@ -196,3 +196,4 @@ export function sampleBoard(zh: boolean): Board {
     url: "",
   };
 }
+

@@ -1,14 +1,14 @@
-# Pixel Guild
+# NeuraMates
 
-Pixel Guild is a pixel-town collaboration board for coding agents. It keeps the original Swarm MCP tool contract while replacing the bee avatars with a 12-character pixel sprite roster.
+NeuraMates is a pixel-town collaboration board for coding agents. It keeps the original Swarm MCP tool contract while replacing the bee avatars with a 12-character pixel sprite roster.
 
 The release is a separate product and Site. It does not modify the existing Swarm plugin, its board, its tasks, or its permissions.
 
 ## Included
 
 - Pixel-town board UI with deterministic role-to-avatar mapping
-- Transparent 4 x 3 sprite sheet in `public/pixel-guild/avatar-sheet.png`
-- Pixel Guild skill at `skills/pixel-guild/SKILL.md`
+- Transparent 4 x 3 sprite sheet in `public/neuramates/avatar-sheet.png`
+- NeuraMates skill at `skills/neuramates/SKILL.md`
 - MCP package manifest for portable agent clients
 - Codex and Claude Code installation guide in `docs/INSTALL.md`
 
@@ -30,9 +30,12 @@ The first release uses 12 base pixel characters. Names are mapped deterministica
 
 ## Release identity
 
-- Package name `pixel-guild`
+- Package name `neuramates`
 - Release version `1.0.0`
-- Site `https://pixel-guild.anna-edwards-4916.chatgpt.site`
-- Source repository `https://github.com/HABAI182/ai-girls-atlas`
+- Site `https://neuramates.anna-edwards-4916.chatgpt.site`
+- Source repository `https://github.com/vibeneko/pixel-guild`
 
 The `.app.json` file is filled with the verified Site App ID after the first successful private deployment.
+
+
+

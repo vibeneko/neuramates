@@ -1,4 +1,4 @@
-// Pixel Guild avatars keep the existing Bee/Tile API so the board, members,
+// NeuraMates avatars keep the existing Bee/Tile API so the board, members,
 // feed and graph can switch from the procedural bee without changing callers.
 // The sprite sheet is a transparent 4x3 roster generated for this release.
 
@@ -40,7 +40,7 @@ function avatarStyle(name: string, size: number, resting: boolean, tile: boolean
   return {
     width: size,
     height: tile ? size : Math.round((size * 16) / 22),
-    backgroundImage: "url('/pixel-guild/avatar-sheet.png')",
+    backgroundImage: "url('/neuramates/avatar-sheet.png')",
     backgroundSize: (AVATAR_COLUMNS * 100) + "% " + (AVATAR_ROWS * 100) + "%",
     backgroundPosition: backgroundPosition(index),
     backgroundRepeat: "no-repeat",
@@ -95,3 +95,4 @@ export function Tile({
     </span>
   );
 }
+
