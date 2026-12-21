@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel Guild"
+  short_description: "像素小镇里的编码代理协作看板"
+  default_prompt: "请使用 $pixel-guild 拆解目标、分配编码代理并在 Pixel Guild 看板记录真实进度。"

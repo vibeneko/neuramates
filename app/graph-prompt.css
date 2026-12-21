@@ -1,0 +1,116 @@
+.sg-prompt {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #191919;
+  color: #f6f6f6;
+  font-size: 14px;
+  line-height: 22px;
+  min-width: 0;
+  max-height: 72vh;
+  max-height: 72dvh;
+  overflow: auto;
+  overflow-anchor: none;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+.sg-legend:not(.sg-edge) + .sg-prompt {
+  margin-top: 36px;
+}
+.sg-prompt-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  line-height: 20px;
+  margin-bottom: 2px;
+  color: #97979f;
+}
+.sg-prompt-meta strong {
+  color: #fbfbfb;
+  font-weight: 650;
+  margin-right: 2px;
+}
+.sg-prompt-meta span span {
+  color: #73737c;
+  margin-right: 2px;
+}
+.sg-prompt-meta time {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sg-prompt-body > * {
+  margin: 0;
+}
+.sg-prompt-body > * + * {
+  margin-top: 6px;
+}
+.sg-prompt-body :is(p, li, pre, th, td) {
+  white-space: pre-wrap;
+}
+.sg-prompt-body strong {
+  font-weight: 700;
+}
+.sg-prompt-body code, .sg-prompt-body .sg-mention {
+  padding: 1px 3px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sg-prompt-body code {
+  color: #9ab4e5;
+  background: #2e2e2e;
+  font-family: var(--mono, monospace);
+  font-size: .95em;
+}
+.sg-prompt-body .sg-mention {
+  color: #fafafa;
+  background: #303030;
+  font-weight: 600;
+}
+.sg-prompt-body ul, .sg-prompt-body ol {
+  padding-left: 18px;
+}
+.sg-prompt-body ol {
+  padding-left: 28px;
+}
+.sg-prompt-body li + li {
+  margin-top: 3px;
+}
+.sg-prompt-body li::marker {
+  color: #73737d;
+}
+.sg-prompt-body pre {
+  padding: 9px 11px;
+  background: #101011;
+  border-radius: 6px;
+  tab-size: 4;
+}
+.sg-prompt-body pre code {
+  background: none;
+  padding: 0;
+}
+.sg-prompt-table {
+  overflow-x: auto;
+}
+.sg-prompt-body table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  line-height: 20px;
+}
+.sg-prompt-body th, .sg-prompt-body td {
+  border: 1px solid #36363b;
+  min-width: 6em;
+  padding: 4px 8px;
+  vertical-align: top;
+}
+.sg-prompt-body th {
+  background: #232325;
+}
