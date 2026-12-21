@@ -40,7 +40,7 @@ function avatarStyle(name: string, size: number, resting: boolean, tile: boolean
   return {
     width: size,
     height: tile ? size : Math.round((size * 16) / 22),
-    backgroundImage: "url('/neuramates/avatar-sheet.png')",
+    backgroundImage: "url('/neuramates/avatar-sheet.webp')",
     backgroundSize: (AVATAR_COLUMNS * 100) + "% " + (AVATAR_ROWS * 100) + "%",
     backgroundPosition: backgroundPosition(index),
     backgroundRepeat: "no-repeat",
@@ -95,4 +95,5 @@ export function Tile({
     </span>
   );
 }
+
 
