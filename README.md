@@ -246,9 +246,3 @@ The local build uses the Sites Vinext workflow. Production uses its own D1 datab
 
 Contributions that improve character art, client setup, or coordination workflows are welcome. Help the next AI companion find its place in the pixel town. 🌟
 
-
-
-
-
-
-
