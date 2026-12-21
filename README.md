@@ -263,8 +263,16 @@ The local build uses the Sites Vinext workflow. Production uses its own D1 datab
 - Never commit passwords, tokens, private keys, or one-time codes.
 - 登录、二次验证、验证码和锁屏提示出现时，交还给用户完成。
 - Hand login, MFA, captchas, and locked-screen prompts back to the user.
+- 当前 `/mcp` 同时是 MCP 连接层和数据后端。`swarm_*` 调用会读写 Site 的 D1 事件、成员、消息和快照，数据不会写入 GitHub。
+- The current `/mcp` endpoint is both an MCP connector and the board persistence layer. `swarm_*` calls read and write Site D1 events, members, messages, and snapshots. They are not written to GitHub.
+- 所有 D1 查询都按已认证的 ChatGPT 用户 ID 过滤，因此不同 ChatGPT 账号默认使用隔离看板。同一个账号在多个客户端中会共享自己的看板。
+- Every D1 query is scoped by the authenticated ChatGPT user ID. Separate ChatGPT accounts get separate boards, while clients using the same account intentionally share that account's board.
+- 初始化、工具发现和静态 MCP App 资源只返回公共元数据，不返回用户任务。没有有效身份的实际工具调用会被拒绝。
+- Initialization, discovery, and the static MCP App resource contain public metadata only. Board tool calls are rejected without a valid identity.
 - Site 当前保持私有访问。GitHub 仓库公开的是源码和安装说明，不包含运行凭据。
 - The Site is private. The public GitHub repository contains source and setup docs, never runtime credentials.
+- 如果部署到 ChatGPT Site 之外，必须用自己控制的 OAuth 或 Bearer Token 认证替代 `oai-authenticated-user-*`。独立公网服务不能信任客户端自行提交的同名请求头。
+- When self-hosting outside ChatGPT Sites, replace `oai-authenticated-user-*` with an owner-controlled OAuth or bearer-token layer. A standalone public service must not trust a client-supplied copy of that header.
 - 旧版 Swarm 插件、旧 Site、已有任务、成员、历史消息和权限不会被本项目修改。
 - The existing Swarm plugin, Site, tasks, members, history, and permissions are left unchanged.
 

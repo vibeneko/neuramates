@@ -150,3 +150,17 @@ Keep credentials in the client secret store. Never commit a password, access tok
 Open <https://neuramates.anna-edwards-4916.chatgpt.site/> when the client cannot render MCP Apps. The Site still enforces its private access policy.
 
 客户端无法显示 MCP App 时，可以打开 <https://neuramates.anna-edwards-4916.chatgpt.site/>。Site 仍会执行私有访问策略。
+
+## Data isolation and authentication / 数据隔离与认证
+
+The endpoint is both an MCP connector and the persistence layer for the board. Tool calls read and write task events, members, messages, and snapshots in the Site's D1 database. Every query is scoped by the authenticated ChatGPT user ID, so separate ChatGPT accounts receive separate boards. Clients using the same ChatGPT account intentionally share that account's board.
+
+这个端点同时承担 MCP 连接层和看板持久化后端。工具调用会读写 Site 的 D1 事件、成员、消息和快照。所有查询都按已认证的 ChatGPT 用户 ID 限定，因此不同 ChatGPT 账号默认使用不同看板。同一个 ChatGPT 账号的多个客户端会共享这一个账号的看板。
+
+Discovery, initialization, tool listings, and the static MCP App resource contain no user task data. Calls that access the board require the ChatGPT Site identity headers and are rejected without a valid authenticated request.
+
+发现、初始化、工具列表和静态 MCP App 资源不包含用户任务数据。访问看板的调用需要 ChatGPT Site 身份请求头，没有有效登录请求时会被拒绝。
+
+If you deploy outside ChatGPT Sites, replace the `oai-authenticated-user-*` headers with an owner-controlled OAuth or bearer-token layer. Never trust a user-supplied copy of those headers on a standalone public endpoint.
+
+如果部署到 ChatGPT Site 之外，必须用自己控制的 OAuth 或 Bearer Token 认证替代 `oai-authenticated-user-*` 请求头。独立公网端点不能信任客户端自行提交的同名请求头。
