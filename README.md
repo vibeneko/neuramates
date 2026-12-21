@@ -49,6 +49,7 @@ NeuraMates 是一个独立的新名称和新发布版本。它不会覆盖或修
 NeuraMates is inspired by the **Swarm plugin in Antigravity**. It keeps the proven multi-agent workflow, thread grouping, board event model, and stable `swarm_*` tool contract, then adds a pixel AI character roster, bilingual installation docs, and multi-client MCP setup.
 
 This is a separately named release. It does not replace or modify the original Swarm plugin, Site, tasks, members, history, or permissions. Refer to the original project for its applicable license and attribution requirements.
+
 ## 🌍 安装与部署 / Installation and deployment
 
 ### 0. 托管地址 / Hosted endpoints
