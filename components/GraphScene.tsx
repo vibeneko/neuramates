@@ -76,7 +76,7 @@ export function Hive(scene:SceneProps & {board:Board}) {
   const nodes:BeeNode[]=[];
   const center=layout.slots[0];
   // Only the coordinator and participating workers have seats in the hive.
-  nodes.push({...center,y:center.y-8,size:small?48:52,name:"coordinator",label:"",rx:24,ry:22,done:false});
+  nodes.push({...center,y:center.y-8,size:small?64:56,name:"coordinator",label:"",rx:30,ry:27,done:false});
   groups.forEach((g,j)=>{
     const slot=layout.slots[j+1];
     const bees=g.members.filter(m=>f.introduced.has(m.name));
@@ -84,7 +84,7 @@ export function Hive(scene:SceneProps & {board:Board}) {
     const cols=Math.min(6,bees.length>3?Math.ceil(Math.sqrt(bees.length*1.4)):bees.length);
     const rows=Math.ceil(bees.length/cols);
     const step=Math.min(54,(rows>1?142:166)/cols);
-    const size=Math.min(small?30:34,step-8,76/rows);
+    const size=Math.min(small?38:34,step-8,86/rows);
     bees.forEach(({name},i)=>{
       const row=Math.floor(i/cols);
       const count=Math.min(cols,bees.length-row*cols);
@@ -106,8 +106,11 @@ export function Hive(scene:SceneProps & {board:Board}) {
       {!wait&&<Flight scene={scene} line={edge} color="#80aafa" r={3.1}/>}
     </g>
   }
+  // Keep the hive at a legible working size on narrow ChatGPT cards. The
+  // canvas scrolls horizontally instead of scaling the whole scene down.
+  const canvasWidth=small?Math.max(layout.width,560):layout.width;
   return <svg className="sg-map sg-hive" viewBox={"0 0 "+layout.width+" "+layout.height}
-    style={{maxWidth:layout.width}} aria-label={zh?"任务蜂巢":"Task hive"} role="group">
+    style={{width:canvasWidth,maxWidth:"none"}} aria-label={zh?"任务蜂巢":"Task hive"} role="group">
     <defs>{marker(id,"#e9c548")}</defs>
     {layout.slots.map(({x,y},i)=>{
       const group=groups[i-1];

@@ -32,8 +32,9 @@
 [aria-checked=true] .sg-toggle::after {transform:translateX(10px)}
 .sg-opts .sg-export {font-size:12px}
 .sg-opts .sg-export svg {width:13px;height:13px}
-.sg-canvas {margin:16px 0 20px;overflow-anchor:none}
+.sg-canvas {margin:16px 0 20px;overflow-anchor:none;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;scrollbar-color:#3a3a40 transparent}
 .sg-map {display:block;width:100%;height:auto;margin:0 auto;overflow:visible;user-select:none}
+.sg-map.sg-hive {flex:none}
 .sg-map [role=button] {cursor:pointer;outline:none}
 .sg-map [role=button]:is(:focus-visible,:hover) .sg-hit {stroke:white;stroke-width:1.5px}
 .sg-legend {gap:6px 16px;font-size:12px;flex-wrap:wrap;margin:0 2px}
