@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 // NeuraMates avatars keep the existing Bee/Tile API so the board, members,
 // feed and graph can switch from the procedural bee without changing callers.
 // The sprite sheet is a transparent 4x3 roster generated for this release.
@@ -63,19 +65,45 @@ export function SvgBee({
   const index = avatarIndex(name);
   const view = avatarViewBox(index, crop);
   const height = Math.round((size * view.height) / view.width);
-  const renderedWidth = embedded ? Math.round(size * 0.4) : size;
-  const renderedHeight = embedded ? Math.round(height * 0.4) : height;
+  const clipId = "bee-clip-" + useId().replace(/[^a-z0-9_-]/gi, "");
+  if (embedded) {
+    // Nested SVG viewports are scaled by the browser when placed inside the
+    // hive's root SVG. Paint the sprite directly in the parent coordinate
+    // system so the requested size remains the actual on-screen size.
+    const renderedWidth = size;
+    const renderedHeight = (renderedWidth * view.height) / view.width;
+    const scale = renderedWidth / view.width;
+    return (
+      <g aria-hidden="true" className={"bee pixel-avatar" + (resting ? " resting" : "")}>
+        <defs>
+          <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+            <rect x="0" y="0" width={renderedWidth} height={renderedHeight} />
+          </clipPath>
+        </defs>
+        <image
+          href="/neuramates/avatar-sheet.webp"
+          x={-view.x * scale}
+          y={-view.y * scale}
+          width={AVATAR_SHEET_WIDTH * scale}
+          height={AVATAR_SHEET_HEIGHT * scale}
+          preserveAspectRatio="none"
+          clipPath={`url(#${clipId})`}
+          style={{ imageRendering: "pixelated", opacity: resting ? 0.78 : 1 }}
+        />
+      </g>
+    );
+  }
   return (
     <svg
       aria-hidden="true"
       className={"bee pixel-avatar" + (resting ? " resting" : "")}
-      width={renderedWidth}
-      height={renderedHeight}
+      width={size}
+      height={height}
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
       preserveAspectRatio="xMidYMid meet"
       style={{
-        width: `${renderedWidth}px`,
-        height: `${renderedHeight}px`,
+        width: `${size}px`,
+        height: `${height}px`,
         imageRendering: "pixelated",
         opacity: resting ? 0.78 : 1,
       }}
