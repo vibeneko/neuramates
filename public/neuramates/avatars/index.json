@@ -1,0 +1,187 @@
+{
+  "source": "/neuramates/avatar-sheet.webp",
+  "columns": 4,
+  "rows": 3,
+  "avatars": [
+    {
+      "index": 0,
+      "id": "avatar-01",
+      "file": "/neuramates/avatars/avatar-01.webp",
+      "cell": [
+        272,
+        483
+      ],
+      "contentBox": [
+        43,
+        83,
+        260,
+        449
+      ]
+    },
+    {
+      "index": 1,
+      "id": "avatar-02",
+      "file": "/neuramates/avatars/avatar-02.webp",
+      "cell": [
+        271,
+        483
+      ],
+      "contentBox": [
+        23,
+        100,
+        260,
+        449
+      ]
+    },
+    {
+      "index": 2,
+      "id": "avatar-03",
+      "file": "/neuramates/avatars/avatar-03.webp",
+      "cell": [
+        271,
+        483
+      ],
+      "contentBox": [
+        35,
+        103,
+        222,
+        449
+      ]
+    },
+    {
+      "index": 3,
+      "id": "avatar-04",
+      "file": "/neuramates/avatars/avatar-04.webp",
+      "cell": [
+        272,
+        483
+      ],
+      "contentBox": [
+        32,
+        107,
+        230,
+        447
+      ]
+    },
+    {
+      "index": 4,
+      "id": "avatar-05",
+      "file": "/neuramates/avatars/avatar-05.webp",
+      "cell": [
+        272,
+        482
+      ],
+      "contentBox": [
+        31,
+        55,
+        262,
+        409
+      ]
+    },
+    {
+      "index": 5,
+      "id": "avatar-06",
+      "file": "/neuramates/avatars/avatar-06.webp",
+      "cell": [
+        271,
+        482
+      ],
+      "contentBox": [
+        13,
+        49,
+        246,
+        409
+      ]
+    },
+    {
+      "index": 6,
+      "id": "avatar-07",
+      "file": "/neuramates/avatars/avatar-07.webp",
+      "cell": [
+        271,
+        482
+      ],
+      "contentBox": [
+        13,
+        59,
+        230,
+        409
+      ]
+    },
+    {
+      "index": 7,
+      "id": "avatar-08",
+      "file": "/neuramates/avatars/avatar-08.webp",
+      "cell": [
+        272,
+        482
+      ],
+      "contentBox": [
+        8,
+        53,
+        245,
+        409
+      ]
+    },
+    {
+      "index": 8,
+      "id": "avatar-09",
+      "file": "/neuramates/avatars/avatar-09.webp",
+      "cell": [
+        272,
+        483
+      ],
+      "contentBox": [
+        30,
+        18,
+        258,
+        386
+      ]
+    },
+    {
+      "index": 9,
+      "id": "avatar-10",
+      "file": "/neuramates/avatars/avatar-10.webp",
+      "cell": [
+        271,
+        483
+      ],
+      "contentBox": [
+        23,
+        29,
+        238,
+        386
+      ]
+    },
+    {
+      "index": 10,
+      "id": "avatar-11",
+      "file": "/neuramates/avatars/avatar-11.webp",
+      "cell": [
+        271,
+        483
+      ],
+      "contentBox": [
+        7,
+        24,
+        249,
+        386
+      ]
+    },
+    {
+      "index": 11,
+      "id": "avatar-12",
+      "file": "/neuramates/avatars/avatar-12.webp",
+      "cell": [
+        272,
+        483
+      ],
+      "contentBox": [
+        13,
+        23,
+        243,
+        386
+      ]
+    }
+  ]
+}

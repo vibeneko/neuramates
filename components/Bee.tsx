@@ -7,12 +7,10 @@ import { useId } from "react";
 const AVATAR_COUNT = 12;
 const AVATAR_COLUMNS = 4;
 const AVATAR_ROWS = 3;
-const AVATAR_SHEET_WIDTH = 1086;
-const AVATAR_SHEET_HEIGHT = 1448;
-const AVATAR_CELL_WIDTH = AVATAR_SHEET_WIDTH / AVATAR_COLUMNS;
-const AVATAR_CELL_HEIGHT = AVATAR_SHEET_HEIGHT / AVATAR_ROWS;
-const COMPACT_VIEW_TOP = Math.round(AVATAR_CELL_HEIGHT * 0.1);
-const COMPACT_VIEW_HEIGHT = Math.round(AVATAR_CELL_WIDTH * 1.2);
+const AVATAR_CELL_WIDTHS = [272, 271, 271, 272];
+const AVATAR_CELL_HEIGHTS = [483, 482, 483];
+const COMPACT_VIEW_TOP = 48;
+const COMPACT_VIEW_HEIGHT = 326;
 
 function avatarIndex(name: string) {
   const value = name.toLowerCase();
@@ -35,15 +33,29 @@ function avatarIndex(name: string) {
   return hash % AVATAR_COUNT;
 }
 
-type AvatarCrop = "full" | "compact";
+type AvatarCrop = "full" | "compact" | "portrait";
+export type AvatarMotion = "idle" | "work" | "message" | "phone";
+
+// Small roster tiles use a head-and-shoulders window. The source rows have
+// different transparent top margins, so each cell gets a baseline of its own
+// while sharing one window height.
+const PORTRAIT_VIEW_TOPS = [65, 82, 84, 88, 40, 35, 45, 40, 8, 12, 8, 10];
+const PORTRAIT_VIEW_HEIGHT = 230;
 
 function avatarViewBox(index: number, crop: AvatarCrop) {
-  const column = index % AVATAR_COLUMNS;
   const row = Math.floor(index / AVATAR_COLUMNS);
-  const x = column * AVATAR_CELL_WIDTH;
-  const y = row * AVATAR_CELL_HEIGHT + (crop === "compact" ? COMPACT_VIEW_TOP : 0);
-  const height = crop === "compact" ? COMPACT_VIEW_HEIGHT : AVATAR_CELL_HEIGHT;
-  return { x, y, width: AVATAR_CELL_WIDTH, height };
+  const width = AVATAR_CELL_WIDTHS[index % AVATAR_COLUMNS];
+  const y = (
+    crop === "portrait" ? PORTRAIT_VIEW_TOPS[index] : crop === "compact" ? COMPACT_VIEW_TOP : 0
+  );
+  const height = crop === "portrait"
+    ? PORTRAIT_VIEW_HEIGHT
+    : crop === "compact" ? COMPACT_VIEW_HEIGHT : AVATAR_CELL_HEIGHTS[row];
+  return { x: 0, y, width, height };
+}
+
+function avatarAsset(index: number) {
+  return `/neuramates/avatars/avatar-${String(index + 1).padStart(2, "0")}.webp`;
 }
 
 // SVG does not lay out an HTML span reliably. The hive and mention graph are
@@ -55,17 +67,20 @@ export function SvgBee({
   resting = false,
   crop = "compact",
   embedded = false,
+  motion = "idle",
 }: {
   name: string;
   size?: number;
   resting?: boolean;
   crop?: AvatarCrop;
   embedded?: boolean;
+  motion?: AvatarMotion;
 }) {
   const index = avatarIndex(name);
   const view = avatarViewBox(index, crop);
   const height = Math.round((size * view.height) / view.width);
   const clipId = "bee-clip-" + useId().replace(/[^a-z0-9_-]/gi, "");
+  const avatarClass = `bee pixel-avatar bee-avatar-${index} bee-motion-${motion}`;
   if (embedded) {
     // Nested SVG viewports are scaled by the browser when placed inside the
     // hive's root SVG. Paint the sprite directly in the parent coordinate
@@ -74,18 +89,18 @@ export function SvgBee({
     const renderedHeight = (renderedWidth * view.height) / view.width;
     const scale = renderedWidth / view.width;
     return (
-      <g aria-hidden="true" className={"bee pixel-avatar" + (resting ? " resting" : "")}>
+      <g aria-hidden="true" className={avatarClass + (resting ? " resting" : "")}>
         <defs>
           <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
             <rect x="0" y="0" width={renderedWidth} height={renderedHeight} />
           </clipPath>
         </defs>
         <image
-          href="/neuramates/avatar-sheet.webp"
+          href={avatarAsset(index)}
           x={-view.x * scale}
           y={-view.y * scale}
-          width={AVATAR_SHEET_WIDTH * scale}
-          height={AVATAR_SHEET_HEIGHT * scale}
+          width={view.width * scale}
+          height={AVATAR_CELL_HEIGHTS[Math.floor(index / AVATAR_COLUMNS)] * scale}
           preserveAspectRatio="none"
           clipPath={`url(#${clipId})`}
           style={{ imageRendering: "pixelated", opacity: resting ? 0.78 : 1 }}
@@ -96,7 +111,7 @@ export function SvgBee({
   return (
     <svg
       aria-hidden="true"
-      className={"bee pixel-avatar" + (resting ? " resting" : "")}
+      className={avatarClass + (resting ? " resting" : "")}
       width={size}
       height={height}
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
@@ -109,11 +124,11 @@ export function SvgBee({
       }}
     >
       <image
-        href="/neuramates/avatar-sheet.webp"
+        href={avatarAsset(index)}
         x="0"
         y="0"
-        width={AVATAR_SHEET_WIDTH}
-        height={AVATAR_SHEET_HEIGHT}
+        width={view.width}
+        height={AVATAR_CELL_HEIGHTS[Math.floor(index / AVATAR_COLUMNS)]}
         preserveAspectRatio="none"
       />
     </svg>
@@ -124,22 +139,26 @@ export function Bee({
   name,
   size = 32,
   resting = false,
+  crop = "portrait",
 }: {
   name: string;
   size?: number;
   resting?: boolean;
+  crop?: AvatarCrop;
 }) {
-  return <SvgBee name={name} size={size} resting={resting} crop="compact" />;
+  return <SvgBee name={name} size={size} resting={resting} crop={crop} />;
 }
 
 export function Tile({
   name,
   size = 44,
   resting = false,
+  crop = "portrait",
 }: {
   name: string;
   size?: number;
   resting?: boolean;
+  crop?: AvatarCrop;
 }) {
   const captain = name === "coordinator";
   return (
@@ -155,7 +174,7 @@ export function Tile({
       {resting && (
         <span aria-hidden="true" className="rest-mark">z</span>
       )}
-      <SvgBee name={name} size={Math.round(size * 0.82)} resting={resting} crop="compact" />
+      <SvgBee name={name} size={Math.round(size * 0.82)} resting={resting} crop={crop} />
     </span>
   );
 }

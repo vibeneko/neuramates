@@ -56,13 +56,26 @@
   .sg-wait {animation:sg-wait 1.1s linear infinite}
   .sg-send {stroke-dasharray:7 5;animation:sg-handoff .8s linear infinite}
   .sg-event-ring {animation:sg-ring 1.2s ease-out infinite}
-  .sg-awake .bee { animation:sg-hover 1.18s ease-in-out infinite; overflow:visible; }
-  .sg-awake .bee-wing {transform-origin:11px 8px;animation:sg-flap .2s steps(3,end) infinite alternate}
-  .sg-person:nth-child(2n) .bee,.sg-person:nth-child(2n) .bee-wing {animation-delay:-.315s}
-  .sg-person:nth-child(3n) .bee,.sg-person:nth-child(3n) .bee-wing {animation-delay:-.64s}
+  .sg-map .bee {overflow:visible; transform-origin:50% 82%;}
+  .bee-avatar-0 {--bee-lean:-1.2deg;--bee-lift:1.1px;--bee-sway:.7px;--bee-speed:1.08s;}
+  .bee-avatar-1 {--bee-lean:1.1deg;--bee-lift:1.35px;--bee-sway:.55px;--bee-speed:1.22s;}
+  .bee-avatar-2 {--bee-lean:-.8deg;--bee-lift:.9px;--bee-sway:1px;--bee-speed:1.16s;}
+  .bee-avatar-3 {--bee-lean:1.5deg;--bee-lift:1.15px;--bee-sway:.8px;--bee-speed:1.3s;}
+  .bee-avatar-4 {--bee-lean:-1.4deg;--bee-lift:1px;--bee-sway:1.15px;--bee-speed:1.12s;}
+  .bee-avatar-5 {--bee-lean:.9deg;--bee-lift:1.4px;--bee-sway:.65px;--bee-speed:1.26s;}
+  .bee-avatar-6 {--bee-lean:-1.6deg;--bee-lift:1.05px;--bee-sway:.9px;--bee-speed:1.18s;}
+  .bee-avatar-7 {--bee-lean:1deg;--bee-lift:.85px;--bee-sway:1.25px;--bee-speed:1.34s;}
+  .bee-avatar-8 {--bee-lean:-1deg;--bee-lift:1.3px;--bee-sway:.75px;--bee-speed:1.2s;}
+  .bee-avatar-9 {--bee-lean:1.3deg;--bee-lift:1px;--bee-sway:1px;--bee-speed:1.1s;}
+  .bee-avatar-10 {--bee-lean:-.7deg;--bee-lift:1.2px;--bee-sway:.6px;--bee-speed:1.28s;}
+  .bee-avatar-11 {--bee-lean:1.4deg;--bee-lift:.95px;--bee-sway:1.1px;--bee-speed:1.15s;}
+  .bee-motion-work {animation:bee-work var(--bee-speed,1.2s) ease-in-out infinite;}
+  .bee-motion-message {animation:bee-message .56s cubic-bezier(.2,.8,.35,1) 1;}
+  .bee-motion-phone {animation:bee-phone 1.5s ease-in-out infinite;}
   @keyframes sg-arrive {from{opacity:0;transform:translateY(4px) scale(.66)}to{opacity:1;transform:translateY(0) scale(1)}}
-  @keyframes sg-hover {0%,100%{transform:translateY(1px)}50%{transform:translateY(-1.5px)}}
-  @keyframes sg-flap {0%{transform:rotate(-9deg)}100%{transform:rotate(24deg) scaleY(.62)}}
+  @keyframes bee-work {0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--bee-sway),calc(var(--bee-lift) * -1),0) rotate(var(--bee-lean))}}
+  @keyframes bee-message {0%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(calc(var(--bee-sway) * -1.4),calc(var(--bee-lift) * -.35),0) rotate(calc(var(--bee-lean) * -1))}60%{transform:translate3d(calc(var(--bee-sway) * 1.8),calc(var(--bee-lift) * -.55),0) rotate(var(--bee-lean))}100%{transform:translate3d(0,0,0) rotate(0)}}
+  @keyframes bee-phone {0%,100%{transform:translate3d(0,0,0) rotate(0)}30%{transform:translate3d(calc(var(--bee-sway) * -.7),calc(var(--bee-lift) * -.45),0) rotate(calc(var(--bee-lean) * -.55))}65%{transform:translate3d(calc(var(--bee-sway) * .7),0,0) rotate(calc(var(--bee-lean) * .55))}}
   @keyframes sg-wait {to{stroke-dashoffset:-18}}
   @keyframes sg-handoff {to{stroke-dashoffset:-24}}
   @keyframes sg-ring {0%{opacity:.1;transform:scale(.72)}35%{opacity:.8}100%{opacity:0;transform:scale(1.34)}}

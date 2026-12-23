@@ -293,7 +293,7 @@ function RunOverview({
       <h3 className="team-label">{t("协作团队", "The team")}</h3>
       <section className="surface focus-team">
         <button className="focus-card" onClick={() => onMember(chosen.name)}>
-          <Tile size={72} name={chosen.name} resting={resting(chosen)} />
+          <Tile size={72} name={chosen.name} resting={resting(chosen)} crop="compact" />
           <div className="grow">
             <div className="headline">
               <strong>{role(chosen, zh)}</strong>
@@ -310,7 +310,9 @@ function RunOverview({
         >
           <span className="team-mix">
             {others.slice(0, 3).map((m) => (
-              <Bee key={m.name} size={17} name={m.name} />
+              <span className="team-mix-avatar" key={m.name}>
+                <Bee size={20} name={m.name} crop="portrait" />
+              </span>
             ))}
           </span>
           <span>{t("全部", "All")}</span>
