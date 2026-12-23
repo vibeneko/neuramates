@@ -76,7 +76,7 @@ export function Hive(scene:SceneProps & {board:Board}) {
   const nodes:BeeNode[]=[];
   const center=layout.slots[0];
   // Only the coordinator and participating workers have seats in the hive.
-  nodes.push({...center,y:center.y-8,size:small?36:44,name:"coordinator",label:"",rx:24,ry:22,done:false});
+  nodes.push({...center,y:center.y-8,size:small?48:52,name:"coordinator",label:"",rx:24,ry:22,done:false});
   groups.forEach((g,j)=>{
     const slot=layout.slots[j+1];
     const bees=g.members.filter(m=>f.introduced.has(m.name));
@@ -84,7 +84,7 @@ export function Hive(scene:SceneProps & {board:Board}) {
     const cols=Math.min(6,bees.length>3?Math.ceil(Math.sqrt(bees.length*1.4)):bees.length);
     const rows=Math.ceil(bees.length/cols);
     const step=Math.min(54,(rows>1?142:166)/cols);
-    const size=Math.min(small?22:28,step-8,68/rows);
+    const size=Math.min(small?30:34,step-8,76/rows);
     bees.forEach(({name},i)=>{
       const row=Math.floor(i/cols);
       const count=Math.min(cols,bees.length-row*cols);
@@ -213,4 +213,5 @@ export function Mentions(scene:SceneProps & {hide:boolean}) {
     })}
   </svg>
 }
+
 
