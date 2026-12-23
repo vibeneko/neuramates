@@ -1,0 +1,20 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">NeuraMates pixel town logo</title>
+  <desc id="desc">A small pixel town with a violet neural star and two friendly character faces</desc>
+  <rect width="160" height="160" rx="32" fill="#11152B"/>
+  <rect x="24" y="96" width="112" height="16" rx="4" fill="#252B52"/>
+  <rect x="32" y="112" width="24" height="24" fill="#FFB86B"/>
+  <rect x="64" y="104" width="32" height="32" fill="#7C5CFF"/>
+  <rect x="104" y="112" width="24" height="24" fill="#64E6C5"/>
+  <rect x="36" y="72" width="32" height="24" rx="4" fill="#FF7AAE"/>
+  <rect x="44" y="64" width="16" height="8" fill="#FFD8E7"/>
+  <rect x="44" y="80" width="6" height="6" fill="#11152B"/>
+  <rect x="54" y="80" width="6" height="6" fill="#11152B"/>
+  <rect x="92" y="72" width="32" height="24" rx="4" fill="#64E6C5"/>
+  <rect x="100" y="64" width="16" height="8" fill="#D9FFF5"/>
+  <rect x="100" y="80" width="6" height="6" fill="#11152B"/>
+  <rect x="110" y="80" width="6" height="6" fill="#11152B"/>
+  <path d="M80 20L85 34L100 35L88 44L92 59L80 51L68 59L72 44L60 35L75 34L80 20Z" fill="#FFD76A"/>
+  <path d="M78 28C68 20 54 24 52 36C50 46 60 54 70 49" stroke="#A693FF" stroke-width="5" stroke-linecap="square"/>
+  <path d="M82 28C92 20 106 24 108 36C110 46 100 54 90 49" stroke="#A693FF" stroke-width="5" stroke-linecap="square"/>
+</svg>

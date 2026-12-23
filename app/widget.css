@@ -1,0 +1,75 @@
+/* Only the embedded document. The host can make body a shrink-to-fit row.
+   Size to this frame's viewport, then use a single scroller for sticky tabs. */
+html[data-swarm-panel],
+html[data-swarm-panel] body {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  background: #08080a !important;
+  color-scheme: dark;
+}
+
+html[data-swarm-panel] #root {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw !important;
+  height: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  background: #08080a;
+  color: var(--text);
+}
+
+#root > .app,
+#root > .app > header {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  background: #08080a;
+}
+
+#root > .app {
+  min-height: 100%;
+}
+
+#root .app > main.wrap,
+#root .app > header > .wrap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 796px;
+  padding-inline: clamp(12px, 3.4vw, 18px);
+}
+
+#root header nav {
+  gap: clamp(8px, 3.4vw, 20px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#root header nav button {
+  flex: none;
+  white-space: nowrap;
+}
+
+#root header nav button[aria-pressed="true"]::after {
+  bottom: 0;
+}
+
+@media (max-width: 360px) {
+  #root header nav { gap: 10px; }
+  #root header nav button { font-size: 0.9rem; gap: 4px; }
+}
+

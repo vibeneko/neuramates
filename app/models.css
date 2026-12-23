@@ -1,0 +1,7 @@
+.modelChoice { margin: 1rem 0; padding: 12px; border: 1px solid var(--edge); border-radius: 10px; min-width: 0; }
+.modelChoice summary { cursor:pointer; }
+.modelChoice label { display:flex; gap:10px; align-items:center; justify-content:space-between; margin-top:10px; }
+.modelChoice select { max-width: 68%; background:var(--panel); padding:6px; border:1px solid var(--edge); border-radius:6px; }
+.modelChoice ul { columns: 2 160px; padding-inline-start:1.2em; }
+.modelChoice li, .memberDetail .meta { overflow-wrap:anywhere; }
+
