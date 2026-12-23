@@ -108,7 +108,7 @@ export function Hive(scene:SceneProps & {board:Board}) {
   }
   // Keep the hive at a legible working size on narrow ChatGPT cards. The
   // canvas scrolls horizontally instead of scaling the whole scene down.
-  const canvasWidth=small?Math.max(layout.width,560):layout.width;
+  const canvasWidth=small?Math.max(layout.width,460):layout.width;
   return <svg className="sg-map sg-hive" viewBox={"0 0 "+layout.width+" "+layout.height}
     style={{width:canvasWidth,maxWidth:"none"}} aria-label={zh?"任务蜂巢":"Task hive"} role="group">
     <defs>{marker(id,"#e9c548")}</defs>
