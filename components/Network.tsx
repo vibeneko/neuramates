@@ -61,7 +61,7 @@ export default function Network({board,zh,onMember}:Props) {
   },[]);
   useEffect(()=>{
     if(playing||(!latest&&index<total))return;
-    const timer=window.setTimeout(()=>expire(key),1400);
+    const timer=window.setTimeout(()=>expire(key),2200);
     return ()=>window.clearTimeout(timer);
   },[key,index,latest,total,playing]);
   useEffect(()=>{

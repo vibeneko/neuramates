@@ -9,6 +9,8 @@ const AVATAR_SHEET_WIDTH = 1086;
 const AVATAR_SHEET_HEIGHT = 1448;
 const AVATAR_CELL_WIDTH = AVATAR_SHEET_WIDTH / AVATAR_COLUMNS;
 const AVATAR_CELL_HEIGHT = AVATAR_SHEET_HEIGHT / AVATAR_ROWS;
+const COMPACT_VIEW_TOP = Math.round(AVATAR_CELL_HEIGHT * 0.1);
+const COMPACT_VIEW_HEIGHT = Math.round(AVATAR_CELL_WIDTH * 1.2);
 
 function avatarIndex(name: string) {
   const value = name.toLowerCase();
@@ -31,63 +33,41 @@ function avatarIndex(name: string) {
   return hash % AVATAR_COUNT;
 }
 
-function backgroundPosition(index: number) {
+type AvatarCrop = "full" | "compact";
+
+function avatarViewBox(index: number, crop: AvatarCrop) {
   const column = index % AVATAR_COLUMNS;
   const row = Math.floor(index / AVATAR_COLUMNS);
-  const x = AVATAR_COLUMNS === 1 ? 0 : (column / (AVATAR_COLUMNS - 1)) * 100;
-  const y = AVATAR_ROWS === 1 ? 0 : (row / (AVATAR_ROWS - 1)) * 100;
-  return x + "% " + y + "%";
-}
-
-function avatarStyle(name: string, size: number, resting: boolean, tile: boolean) {
-  const index = avatarIndex(name);
-  return {
-    width: size,
-    height: tile ? size : Math.round((size * 16) / 22),
-    backgroundImage: "url('/neuramates/avatar-sheet.webp')",
-    backgroundSize: (AVATAR_COLUMNS * 100) + "% " + (AVATAR_ROWS * 100) + "%",
-    backgroundPosition: backgroundPosition(index),
-    backgroundRepeat: "no-repeat",
-    imageRendering: "pixelated" as const,
-    opacity: resting ? 0.78 : 1,
-  };
-}
-
-function Sprite({ name, size, resting, tile }: {
-  name: string;
-  size: number;
-  resting: boolean;
-  tile: boolean;
-}) {
-  return (
-    <span
-      aria-hidden="true"
-      className={"bee pixel-avatar" + (resting ? " resting" : "")}
-      style={avatarStyle(name, size, resting, tile)}
-    />
-  );
-}
-
-export function Bee({ name, size = 32, resting = false }: { name: string; size?: number; resting?: boolean }) {
-  return <Sprite name={name} size={size} resting={resting} tile={false} />;
+  const x = column * AVATAR_CELL_WIDTH;
+  const y = row * AVATAR_CELL_HEIGHT + (crop === "compact" ? COMPACT_VIEW_TOP : 0);
+  const height = crop === "compact" ? COMPACT_VIEW_HEIGHT : AVATAR_CELL_HEIGHT;
+  return { x, y, width: AVATAR_CELL_WIDTH, height };
 }
 
 // SVG does not lay out an HTML span reliably. The hive and mention graph are
 // SVG scenes, so use a clipped nested SVG for those avatars instead of placing
 // the CSS sprite span in the SVG namespace.
-export function SvgBee({ name, size = 32, resting = false }: { name: string; size?: number; resting?: boolean }) {
+export function SvgBee({
+  name,
+  size = 32,
+  resting = false,
+  crop = "compact",
+}: {
+  name: string;
+  size?: number;
+  resting?: boolean;
+  crop?: AvatarCrop;
+}) {
   const index = avatarIndex(name);
-  const column = index % AVATAR_COLUMNS;
-  const row = Math.floor(index / AVATAR_COLUMNS);
-  const height = Math.round((size * 16) / 22);
-  const viewBox = `${column * AVATAR_CELL_WIDTH} ${row * AVATAR_CELL_HEIGHT} ${AVATAR_CELL_WIDTH} ${AVATAR_CELL_HEIGHT}`;
+  const view = avatarViewBox(index, crop);
+  const height = Math.round((size * view.height) / view.width);
   return (
     <svg
       aria-hidden="true"
       className={"bee pixel-avatar" + (resting ? " resting" : "")}
       width={size}
       height={height}
-      viewBox={viewBox}
+      viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
       preserveAspectRatio="xMidYMid meet"
       style={{ imageRendering: "pixelated", opacity: resting ? 0.78 : 1 }}
     >
@@ -101,6 +81,18 @@ export function SvgBee({ name, size = 32, resting = false }: { name: string; siz
       />
     </svg>
   );
+}
+
+export function Bee({
+  name,
+  size = 32,
+  resting = false,
+}: {
+  name: string;
+  size?: number;
+  resting?: boolean;
+}) {
+  return <SvgBee name={name} size={size} resting={resting} crop="compact" />;
 }
 
 export function Tile({
@@ -126,7 +118,7 @@ export function Tile({
       {resting && (
         <span aria-hidden="true" className="rest-mark">z</span>
       )}
-      <Sprite name={name} size={Math.round(size * 0.82)} resting={resting} tile />
+      <SvgBee name={name} size={Math.round(size * 0.82)} resting={resting} crop="compact" />
     </span>
   );
 }

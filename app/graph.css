@@ -46,6 +46,7 @@
 .sg-edge .sg-dotted {border-top-style:dashed}
 .sg-edge .sg-unaddressed {height:10px;width:16px;border:1px dashed #777;border-radius:6px}
 .sg-edge b {font-size:10px;padding:0 6px;border-radius:10px;background:#18181b;color:#a4a4ae}
+.sg-event-ring {fill:none;stroke:#80aafa;stroke-width:1.35;opacity:.75}
 .sg-still {display:none}
 @media (prefers-reduced-motion:no-preference) {
   .sg-sprite { animation:sg-arrive .28s ease-out both; }
@@ -53,6 +54,8 @@
   .sg-perimeter { transition:stroke-dasharray .52s ease,opacity .18s }
   .sg-pill {transition:opacity .25s}
   .sg-wait {animation:sg-wait 1.1s linear infinite}
+  .sg-send {stroke-dasharray:7 5;animation:sg-handoff .8s linear infinite}
+  .sg-event-ring {animation:sg-ring 1.2s ease-out infinite}
   .sg-awake .bee { animation:sg-hover 1.18s ease-in-out infinite; overflow:visible; }
   .sg-awake .bee-wing {transform-origin:11px 8px;animation:sg-flap .2s steps(3,end) infinite alternate}
   .sg-person:nth-child(2n) .bee,.sg-person:nth-child(2n) .bee-wing {animation-delay:-.315s}
@@ -61,6 +64,8 @@
   @keyframes sg-hover {0%,100%{transform:translateY(1px)}50%{transform:translateY(-1.5px)}}
   @keyframes sg-flap {0%{transform:rotate(-9deg)}100%{transform:rotate(24deg) scaleY(.62)}}
   @keyframes sg-wait {to{stroke-dashoffset:-18}}
+  @keyframes sg-handoff {to{stroke-dashoffset:-24}}
+  @keyframes sg-ring {0%{opacity:.1;transform:scale(.72)}35%{opacity:.8}100%{opacity:0;transform:scale(1.34)}}
 }
 @media (prefers-reduced-motion:reduce) {.sg-flight {display:none}.sg-still {display:block}}
 @container(max-width:555px) {

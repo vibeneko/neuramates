@@ -119,7 +119,8 @@ export function Hive(scene:SceneProps & {board:Board}) {
       const lines=breakTitle(title,small?10:14);
       const count=!n?(zh?"暂无执行者":"No workers")
         :i?num+"/"+n:zh?"已完成 "+num+" / "+n:num+" of "+n+" done";
-      const font=small?15:12.6;
+      const font=small?11.5:12.6;
+      const countFont=Math.max(9.5,font-1);
       const top=i?-68-(lines.length-1)*6:49;
       return <g key={i?"thread-"+group.id:"hub"} transform={"translate("+x+" "+y+")"}>
         <title>{title+" · "+count}</title>
@@ -128,7 +129,7 @@ export function Hive(scene:SceneProps & {board:Board}) {
           className="sg-perimeter" strokeDasharray={654*percent+" 655"} opacity={percent?1:0}/>
         <text textAnchor="middle" fill="#f5f5f8" fontSize={font} fontWeight="600" stroke="#131317" strokeWidth="2" paintOrder="stroke">
           {lines.map((l,k)=><tspan x="0" y={top+k*(font+1)} key={k}>{l}</tspan>)}
-          <tspan x="0" y={top+lines.length*(font+1)+1} fontSize={font-1} fill="#9b9ba6" fontWeight="400">{count}</tspan>
+          <tspan x="0" y={top+lines.length*(font+1)+1} fontSize={countFont} fill="#9b9ba6" fontWeight="400">{count}</tspan>
         </text>
       </g>
     })}
@@ -137,13 +138,15 @@ export function Hive(scene:SceneProps & {board:Board}) {
     {nodes.map(d=>{
       const waiting=f.waiting.has(d.name);
       const awake=!d.done&&(lit&&f.active.has(d.name)||(!waiting&&d.name!=="coordinator"));
+      const handoff=!!lit&&!!f.last&&(f.last.from===d.name||f.recipients.includes(d.name));
       return <g key={d.name} className="sg-person" data-name={d.name} style={{transform:"translate("+d.x+"px,"+d.y+"px)"}}
         {...interactive(d.name,onMember)}>
         <title>{"@"+d.name}</title>
         <circle className="sg-hit" r={d.size*.6} fill="transparent"/>
         <g className={"sg-sprite"+(awake?" sg-awake":"")}>
-          <g transform={"translate("+(-d.size/2)+" "+(-d.size*.36)+") scale(1 1.23)"}>
-            <SvgBee name={d.name} size={d.size} resting={!awake} />
+          {handoff&&<circle className="sg-event-ring" r={d.size*.78}/>} 
+          <g transform={"translate("+(-d.size/2)+" "+(-d.size*.46)+")"}>
+            <SvgBee name={d.name} size={d.size} resting={!awake} crop="compact" />
           </g>
           {(d.done||waiting)&&<circle cx={d.size*.49} cy={-d.size*.42} r="3.3"
             fill={d.done?"#81bc69":"#e9c548"} stroke="#0a0a0a" strokeWidth="1.6"/>}

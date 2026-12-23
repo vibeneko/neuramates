@@ -726,7 +726,8 @@ nav button[aria-pressed="true"]::after {
   color: var(--muted);
   font: 700 10px/1 ui-monospace, monospace;
 }
-.tile .rest-mark + .bee { transform: translateY(4%); }
+.tile > .bee { transform: translateY(-14%); }
+.tile .rest-mark + .bee { transform: translateY(-10%); }
 .tile .bee {
   filter: drop-shadow(0 2px 1px #0004);
 }

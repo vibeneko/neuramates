@@ -75,9 +75,9 @@ function renderFrame(board, index, small, expandAll = false) {
   assert.equal(hub.length, 1, "one coordinator cell");
   assert.deepEqual(names(nodes.filter(n => n.name)), names(bees));
   assert.deepEqual(names(bees.filter(n => inside(hub[0], n))), ["coordinator"]);
-  assert.equal(svg.match(/class="bee"/g)?.length, bees.length);
+  assert.equal(svg.match(/class="bee(?:\s|\")/g)?.length, bees.length);
   for (const bee of bees) {
-    assert.match(bee.body, /class="bee"/);
+    assert.match(bee.body, /class="bee(?:\s|\")/);
     assert.equal(cells.filter(c => inside(c, bee)).length, 1, bee.name + " belongs to one cell");
   }
   return {svg, frame, mentions, cells, hub, bees};
