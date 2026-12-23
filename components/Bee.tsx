@@ -69,7 +69,12 @@ export function SvgBee({
       height={height}
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
       preserveAspectRatio="xMidYMid meet"
-      style={{ imageRendering: "pixelated", opacity: resting ? 0.78 : 1 }}
+      style={{
+        width: `${size}px`,
+        height: `${height}px`,
+        imageRendering: "pixelated",
+        opacity: resting ? 0.78 : 1,
+      }}
     >
       <image
         href="/neuramates/avatar-sheet.webp"
