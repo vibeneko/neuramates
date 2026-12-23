@@ -5,6 +5,10 @@
 const AVATAR_COUNT = 12;
 const AVATAR_COLUMNS = 4;
 const AVATAR_ROWS = 3;
+const AVATAR_SHEET_WIDTH = 1086;
+const AVATAR_SHEET_HEIGHT = 1448;
+const AVATAR_CELL_WIDTH = AVATAR_SHEET_WIDTH / AVATAR_COLUMNS;
+const AVATAR_CELL_HEIGHT = AVATAR_SHEET_HEIGHT / AVATAR_ROWS;
 
 function avatarIndex(name: string) {
   const value = name.toLowerCase();
@@ -66,6 +70,37 @@ function Sprite({ name, size, resting, tile }: {
 
 export function Bee({ name, size = 32, resting = false }: { name: string; size?: number; resting?: boolean }) {
   return <Sprite name={name} size={size} resting={resting} tile={false} />;
+}
+
+// SVG does not lay out an HTML span reliably. The hive and mention graph are
+// SVG scenes, so use a clipped nested SVG for those avatars instead of placing
+// the CSS sprite span in the SVG namespace.
+export function SvgBee({ name, size = 32, resting = false }: { name: string; size?: number; resting?: boolean }) {
+  const index = avatarIndex(name);
+  const column = index % AVATAR_COLUMNS;
+  const row = Math.floor(index / AVATAR_COLUMNS);
+  const height = Math.round((size * 16) / 22);
+  const viewBox = `${column * AVATAR_CELL_WIDTH} ${row * AVATAR_CELL_HEIGHT} ${AVATAR_CELL_WIDTH} ${AVATAR_CELL_HEIGHT}`;
+  return (
+    <svg
+      aria-hidden="true"
+      className={"bee pixel-avatar" + (resting ? " resting" : "")}
+      width={size}
+      height={height}
+      viewBox={viewBox}
+      preserveAspectRatio="xMidYMid meet"
+      style={{ imageRendering: "pixelated", opacity: resting ? 0.78 : 1 }}
+    >
+      <image
+        href="/neuramates/avatar-sheet.webp"
+        x="0"
+        y="0"
+        width={AVATAR_SHEET_WIDTH}
+        height={AVATAR_SHEET_HEIGHT}
+        preserveAspectRatio="none"
+      />
+    </svg>
+  );
 }
 
 export function Tile({
