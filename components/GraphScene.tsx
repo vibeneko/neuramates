@@ -146,7 +146,7 @@ export function Hive(scene:SceneProps & {board:Board}) {
         <g className={"sg-sprite"+(awake?" sg-awake":"")}>
           {handoff&&<circle className="sg-event-ring" r={d.size*.78}/>} 
           <g transform={"translate("+(-d.size/2)+" "+(-d.size*.46)+")"}>
-            <SvgBee name={d.name} size={d.size} resting={!awake} crop="compact" />
+            <SvgBee name={d.name} size={d.size} resting={!awake} crop="compact" embedded />
           </g>
           {(d.done||waiting)&&<circle cx={d.size*.49} cy={-d.size*.42} r="3.3"
             fill={d.done?"#81bc69":"#e9c548"} stroke="#0a0a0a" strokeWidth="1.6"/>}
@@ -204,7 +204,7 @@ export function Mentions(scene:SceneProps & {hide:boolean}) {
         <rect className="sg-hit" x={-n.rx} y={-14.5} width={w} height={29} rx={14.5}
           fill={hot?"#1b1b1d":"#08080a"} stroke={hot?"#fff":"#424247"} strokeWidth={hot?1.6:1.1}/>
         <g transform={"translate("+(-n.rx+10)+" -6.5)"}>
-          {n.name!=="user"&&<SvgBee name={n.name} size={16}/>}
+          {n.name!=="user"&&<SvgBee name={n.name} size={16} embedded/>} 
           <circle cx="19" cy="0" r="3" fill={f.passed.has(n.name)?"#80b567":"#08080a"} stroke="#737380" strokeWidth="1.15"/>
         </g>
         <text x={10} y={4.5} textAnchor="middle" fontSize={small?11.8:13} fontWeight={600} fill="#f8f8fb">{label}</text>

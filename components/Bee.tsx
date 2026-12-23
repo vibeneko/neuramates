@@ -52,26 +52,30 @@ export function SvgBee({
   size = 32,
   resting = false,
   crop = "compact",
+  embedded = false,
 }: {
   name: string;
   size?: number;
   resting?: boolean;
   crop?: AvatarCrop;
+  embedded?: boolean;
 }) {
   const index = avatarIndex(name);
   const view = avatarViewBox(index, crop);
   const height = Math.round((size * view.height) / view.width);
+  const renderedWidth = embedded ? Math.round(size * 0.4) : size;
+  const renderedHeight = embedded ? Math.round(height * 0.4) : height;
   return (
     <svg
       aria-hidden="true"
       className={"bee pixel-avatar" + (resting ? " resting" : "")}
-      width={size}
-      height={height}
+      width={renderedWidth}
+      height={renderedHeight}
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
       preserveAspectRatio="xMidYMid meet"
       style={{
-        width: `${size}px`,
-        height: `${height}px`,
+        width: `${renderedWidth}px`,
+        height: `${renderedHeight}px`,
         imageRendering: "pixelated",
         opacity: resting ? 0.78 : 1,
       }}
