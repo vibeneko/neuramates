@@ -43,6 +43,7 @@ export default function Network({board,zh,onMember}:Props) {
   const [error,fail]=useState("");
   const controller=useRef<AbortController|null>(null);
   const box=useRef<HTMLDivElement>(null);
+  const canvas=useRef<HTMLDivElement>(null);
   const latest=cursor===null;
   const index=Math.min(cursor??total,total);
   const frame=useMemo(()=>graphFrame(board,index,!hive&&expand),[board,index,hive,expand]);
@@ -59,6 +60,11 @@ export default function Network({board,zh,onMember}:Props) {
     if(box.current)observer.observe(box.current);
     return ()=>observer.disconnect();
   },[]);
+  useEffect(()=>{
+    if(!small||!hive||!canvas.current)return;
+    const el=canvas.current;
+    requestAnimationFrame(()=>{el.scrollLeft=Math.max(0,(el.scrollWidth-el.clientWidth)/2)});
+  },[small,hive]);
   useEffect(()=>{
     if(playing||(!latest&&index<total))return;
     const timer=window.setTimeout(()=>expire(key),2200);
@@ -163,7 +169,7 @@ export default function Network({board,zh,onMember}:Props) {
       </button>}
     </div>
     {error&&<div role="alert" className="warn">{error}</div>}
-    <div className="sg-canvas" data-paused={scene.paused}>
+    <div className="sg-canvas" ref={canvas} data-paused={scene.paused}>
       {hive?<Hive {...scene} board={board}/>:<Mentions {...scene} hide={hide}/>}
     </div>
     {hive?<div className="sg-legend">
