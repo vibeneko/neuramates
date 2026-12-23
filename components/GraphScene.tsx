@@ -76,21 +76,21 @@ export function Hive(scene:SceneProps & {board:Board}) {
   const nodes:BeeNode[]=[];
   const center=layout.slots[0];
   // Only the coordinator and participating workers have seats in the hive.
-  nodes.push({...center,y:center.y-15,size:53,name:"coordinator",label:"",rx:30,ry:27,done:false});
+  nodes.push({...center,y:center.y-8,size:small?36:44,name:"coordinator",label:"",rx:24,ry:22,done:false});
   groups.forEach((g,j)=>{
     const slot=layout.slots[j+1];
     const bees=g.members.filter(m=>f.introduced.has(m.name));
     if(!bees.length)return;
     const cols=Math.min(6,bees.length>3?Math.ceil(Math.sqrt(bees.length*1.4)):bees.length);
     const rows=Math.ceil(bees.length/cols);
-    const step=Math.min(58,(rows>1?147:173)/cols);
-    const size=Math.min(35,step-3,92/rows);
+    const step=Math.min(54,(rows>1?142:166)/cols);
+    const size=Math.min(small?22:28,step-8,68/rows);
     bees.forEach(({name},i)=>{
       const row=Math.floor(i/cols);
       const count=Math.min(cols,bees.length-row*cols);
       nodes.push({name,size,x:slot.x+((i%cols)-(count-1)/2)*step,
-        y:slot.y+12+(row-(rows-1)/2)*(size+4),rx:size*.56,ry:size*.5,
-        label:rows>1?"":clipLabel(name,small?8:10),done:f.passed.has(name)});
+        y:slot.y+5+(row-(rows-1)/2)*(size+5),rx:size*.56,ry:size*.5,
+        label:small||rows>1?"":clipLabel(name,10),done:f.passed.has(name)});
     });
   });
   const byName=new Map(nodes.map(n=>[n.name,n]));
@@ -151,7 +151,7 @@ export function Hive(scene:SceneProps & {board:Board}) {
           {(d.done||waiting)&&<circle cx={d.size*.49} cy={-d.size*.42} r="3.3"
             fill={d.done?"#81bc69":"#e9c548"} stroke="#0a0a0a" strokeWidth="1.6"/>}
         </g>
-        {d.label&&<text textAnchor="middle" y={d.size*.5+13} fontSize={small?12:10.8} fill="#9e9ea7">{d.label}</text>}
+        {d.label&&<text textAnchor="middle" y={d.size*.5+9} fontSize={9.5} fill="#9e9ea7">{d.label}</text>}
       </g>
     })}
   </svg>
