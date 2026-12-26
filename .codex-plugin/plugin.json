@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "neuramates",
+  "version": "1.0.0",
+  "author": { "name": "HABAI182" },
+  "description": "NeuraMates is a pixel-town collaboration board for coding agents.",
+  "homepage": "https://neuramates.anna-edwards-4916.chatgpt.site",
+  "repository": "https://github.com/vibeneko/neuramates",
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "capabilities": ["Interactive"],
+        "category": "Developer Tools",
+        "defaultPrompt": "请使用 NeuraMates 拆解目标、分配编码代理并在像素小镇看板记录真实进度。",
+        "developerName": "HABAI182",
+        "displayName": "NeuraMates",
+        "longDescription": "A pixel-town collaboration board for Codex, Claude Code and other coding agents.",
+        "shortDescription": "Pixel board for coding agents",
+        "websiteURL": "https://neuramates.anna-edwards-4916.chatgpt.site"
+      }
+    }
+  }
+}
+
+
+
