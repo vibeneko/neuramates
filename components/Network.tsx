@@ -52,8 +52,8 @@ export default function Network({board,zh,onMember}:Props) {
   const gap=(board.posts[index]?.at??0)-(last?.at??0);
   // Consecutive events remain readable. Long inactive periods are compressed,
   // while the event clock and elapsed time keep their original values.
-  const step=(!index?300:index===total?1200:real?Math.min(4000,Math.max(250,gap/60)):1400)/speed;
-  const duration=Math.max(100,Math.min(1120/speed,step*.86));
+  const step = (!index ? 350 : index === total ? 1400 : real ? Math.min(4000, Math.max(400, gap / 60)) : 2200) / speed;
+  const duration = Math.max(320, Math.min(1850 / speed, step * 0.88));
   const lit=!!last && (playing||(!latest&&index<total)||expired!==key);
   useEffect(()=>{
     const observer=new ResizeObserver(([entry])=>setSmall(entry.contentRect.width<545));
@@ -145,7 +145,7 @@ export default function Network({board,zh,onMember}:Props) {
         {last&&<> · #{last.seq}{zh?" · ":" at "}{clock(last.at)} (+{elapsed(last.at-board.posts[0].at,zh)})</>}
       </span>
       <div className="sg-modes">
-        <button aria-pressed={hive} onClick={()=>setHive(true)}>{t("蜂巢","Hive")}</button>
+        <button aria-pressed={hive} onClick={()=>setHive(true)}>{t("工坊","Studio")}</button>
         <button aria-pressed={!hive} onClick={()=>setHive(false)}>{t("提及","Mentions")}</button>
       </div>
       {!hive&&<>
@@ -174,8 +174,8 @@ export default function Network({board,zh,onMember}:Props) {
     </div>
     {hive?<div className="sg-legend">
       <span><i/>{t("任务完成","Tasks done")}</span>
-      <span><i/>{t("刚刚发送","Message just sent")}</span>
-      <span><i className="sg-arrow"/>{t("正在等待","Waiting on")}</span>
+      <span><i/>{t("走动交接","Active handoff")}</span>
+      <span><i className="sg-arrow"/>{t("等待依赖","Waiting on")}</span>
     </div>:<div className="sg-legend sg-edge">
       <span><i className="sg-arrow"/>{t("提及次数越多，线越粗","@mention, width = count")}</span>
       <span><i className="sg-arrow sg-dotted"/>{t("来自 @all","via @all")}</span>

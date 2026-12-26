@@ -6,6 +6,7 @@ import {
   MessagesSquare,
 } from "lucide-react";
 import { Bee, Tile } from "./Bee";
+import { assignRosterAppearance, type AvatarAppearance } from "../lib/pixel-palette";
 import {
   visibleTeam,
   activityFor,
@@ -31,17 +32,19 @@ function TaskMark({ task }: { task: Task }) {
     </span>
   );
 }
-type Actions = Pick<Props, "zh" | "onMember" | "onFilter">;
-function Owner({ member, onMember }: { member: Member; onMember: Props["onMember"] }) {
+type Actions = Pick<Props, "zh" | "onMember" | "onFilter"> & {
+  appearances?: Map<string, AvatarAppearance>;
+};
+function Owner({ member, onMember, appearance }: { member: Member; onMember: Props["onMember"]; appearance?: AvatarAppearance }) {
   return (
     <button className="owner-chip" title={"@" + member.name}
       aria-label={"@" + member.name} onClick={() => onMember(member.name)}>
-      <Bee size={16} name={member.name} />
+      <Bee size={16} name={member.name} appearance={appearance} />
       <span className="crop">{member.name}</span>
     </button>
   );
 }
-function TaskRow({ task, zh, onMember, onFilter, completed = false }: Actions & {
+function TaskRow({ task, zh, onMember, onFilter, appearances, completed = false }: Actions & {
   task: Task; completed?: boolean;
 }) {
   const { member, report, status } = task;
@@ -70,7 +73,7 @@ function TaskRow({ task, zh, onMember, onFilter, completed = false }: Actions & 
         </span>
         {review && <span className="review-pill" title={status}>{zh ? "待验收" : "In review"}</span>}
       </button>
-      <Owner member={member} onMember={onMember} />
+      <Owner member={member} onMember={onMember} appearance={appearances?.get(member.name)} />
     </div>
   );
 }
@@ -120,6 +123,7 @@ function RunOverview({
   const expand = choices.get("completed") ?? false;
   const t = (cn: string, en: string) => (zh ? cn : en);
   const team = visibleTeam(b);
+  const appearances = assignRosterAppearance(b.members);
   const chosen = team.find((m) => m.role === "coordinator") || team[0];
   const liveRank = (m: Member) => Number(["working","review","blocked","rework"].includes(m.state));
   const others = team.filter(
@@ -201,7 +205,7 @@ function RunOverview({
                   {member.state === "review" && (
                     <span className="review-pill" title={status}>{t("待验收", "In review")}</span>
                   )}
-                  <Owner member={member} onMember={onMember} />
+                  <Owner member={member} onMember={onMember} appearance={appearances.get(member.name)} />
                 </span>
                 <small className="crop">
                   {task.attention && <span className="warn">{status} · </span>}
@@ -235,7 +239,7 @@ function RunOverview({
           </span>
           {!!done && (expand ? <ChevronDown /> : <ChevronRight />)}
         </button>
-        {expand && !!done && <CompletedTasks tasks={tasks} onFilter={onFilter} onMember={onMember} zh={zh} />}
+        {expand && !!done && <CompletedTasks tasks={tasks} onFilter={onFilter} onMember={onMember} zh={zh} appearances={appearances} />}
       </section>}
       {!!n && <h3>{t("工作线程", "Threads")}</h3>}
       {!n && selected && <button className="surface role-inbox" onClick={() => onFilter(selected)}>
@@ -278,7 +282,7 @@ function RunOverview({
                 <div className="tasks">
                   {g.tasks.map((task) => (
                     <TaskRow key={task.member.name} task={task} zh={zh}
-                      onFilter={onFilter} onMember={onMember} />
+                      onFilter={onFilter} onMember={onMember} appearances={appearances} />
                   ))}
                   <button className="thread-messages" title={t("查看线程消息", "View thread messages")}
                     aria-label={t("查看线程消息", "View thread messages")} onClick={() => onThread(g.id)}>
@@ -293,7 +297,7 @@ function RunOverview({
       <h3 className="team-label">{t("协作团队", "The team")}</h3>
       <section className="surface focus-team">
         <button className="focus-card" onClick={() => onMember(chosen.name)}>
-          <Tile size={72} name={chosen.name} resting={resting(chosen)} crop="compact" />
+          <Tile size={72} name={chosen.name} resting={resting(chosen)} crop="compact" appearance={appearances.get(chosen.name)} />
           <div className="grow">
             <div className="headline">
               <strong>{role(chosen, zh)}</strong>
@@ -311,7 +315,7 @@ function RunOverview({
           <span className="team-mix">
             {others.slice(0, 3).map((m) => (
               <span className="team-mix-avatar" key={m.name}>
-                <Bee size={20} name={m.name} crop="portrait" />
+                <Bee size={20} name={m.name} crop="portrait" appearance={appearances.get(m.name)} />
               </span>
             ))}
           </span>
@@ -326,7 +330,7 @@ function RunOverview({
             onClick={() => select(m.name === selected ? "" : m.name)}
           >
             <span className="team-avatar">
-              <Tile name={m.name} resting={resting(m)} />
+              <Tile name={m.name} resting={resting(m)} appearance={appearances.get(m.name)} />
               {live && m.state === "working" && <i className="light go" />}
               {live && (m.state === "blocked" || m.state === "rework") && <i className="light blocked" />}
               {live && m.state === "review" && <i className="light review" />}

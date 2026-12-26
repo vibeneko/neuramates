@@ -41,7 +41,20 @@ function groups(svg) {
     const start = stack.pop();
     const tag = start[0];
     const body = svg.slice(start.index + tag.length, match.index);
-    if (!tag.includes("data-name=") && !/^<title>[^<]*<\/title><polygon/.test(body)) continue;
+    const roomAttr = tag.match(/data-room="([-.\d]+),([-.\d]+),([-.\d]+),([-.\d]+)"/);
+    if (!tag.includes("data-name=") && !roomAttr) continue;
+    if (roomAttr) {
+      result.push({
+        name: undefined,
+        classes: tag.match(/class="([^"]+)"/)?.[1].split(" ") || [],
+        body,
+        x: Number(roomAttr[1]),
+        y: Number(roomAttr[2]),
+        w: Number(roomAttr[3]),
+        h: Number(roomAttr[4]),
+      });
+      continue;
+    }
     const move = tag.match(/translate\(([-.\d]+)(?:px)?[,\s]+([-.\d]+)/);
     assert.ok(move, "Missing position on " + tag);
     result.push({
@@ -53,11 +66,14 @@ function groups(svg) {
   return result;
 }
 
-// Flat-top hexagons have a 109-unit radius and a half-height of 94.4.
+// Each studio room exposes its exact bounding box via data-room="x,y,w,h".
 function inside(cell, node) {
-  const dx = Math.abs(node.x - cell.x);
-  const dy = Math.abs(node.y - cell.y);
-  return dy <= 94.4 && dx <= 109 - dy * 54.5 / 94.4;
+  return (
+    node.x >= cell.x &&
+    node.x <= cell.x + cell.w &&
+    node.y >= cell.y &&
+    node.y <= cell.y + cell.h
+  );
 }
 
 function renderFrame(board, index, small, expandAll = false) {
@@ -233,3 +249,56 @@ const legacy = {
 checkCells(legacy, 0, ["team"], []);
 checkCells(legacy, 6, ["team"], team);
 console.log("PASS · Reserved thread cells, directed introductions, shared seating, seeking and legacy groups");
+
+// Large 6-room / 36-worker studio layout + palette diversity + walking handoff tests.
+const bigThreads = Array.from({length: 6}, (_, i) => ({
+  id: "T0" + i, title: "Team " + i, description: "",
+}));
+const bigWorkers = bigThreads.flatMap((t, ti) =>
+  Array.from({length: 6}, (_, wi) => ({
+    ...helper(`t${ti}-w${wi}`, "worker", 1),
+    thread: t.id,
+    group: "",
+    state: wi === 0 ? "working" : wi === 1 ? "review" : wi === 2 ? "blocked" : wi === 3 ? "passed" : "waiting",
+  })),
+);
+const bigBoard = {
+  ...sample,
+  status: "running",
+  seq: 3,
+  threads: bigThreads,
+  members: [helper(coordinator, coordinator, 3), ...bigWorkers],
+  posts: [
+    post(1, coordinator, bigWorkers.map(m => m.name), "info"),
+    post(2, "t0-w0", ["t1-w0"], "report"),
+    post(3, coordinator, ["t0-w0", "t2-w0"], "info"),
+  ],
+};
+const bigOne = renderFrame(bigBoard, 2, false);
+assert.equal(bigOne.cells.length, 7);
+assert.equal(bigOne.bees.length, 37);
+const avatarKey = (body) => {
+  const idx = body.match(/bee-avatar-(\d+)/)?.[1];
+  const variant = body.match(/data-variant="(\d+)"/)?.[1];
+  assert.ok(idx !== undefined && variant !== undefined, "Missing avatar index/variant");
+  return { idx, variant };
+};
+const allVariants = new Set();
+for (const cell of bigOne.cells) {
+  if (cell.body.startsWith("<title>Coordinator · ")) continue;
+  const seated = bigOne.bees.filter(n => inside(cell, n));
+  assert.equal(seated.length, 6);
+  assert.equal(new Set(seated.map(n => `${n.x},${n.y}`)).size, 6, "No overlapping desk slots");
+  const baseIndices = seated.map(n => avatarKey(n.body).idx);
+  assert.equal(new Set(baseIndices).size, 6, "No duplicate base sprite in a 6-worker room");
+  for (const n of seated) allVariants.add(Number(avatarKey(n.body).variant));
+}
+assert.ok(allVariants.size >= 3, "Expected multiple skin-preserving palette variants across 36 workers");
+assert.match(bigOne.svg, /class="sg-send"/, "1-to-1 handoff renders corridor send path");
+assert.match(bigOne.svg, /class="nm-handoff-actor"/, "1-to-1 handoff renders walking actor");
+assert.match(bigOne.svg, /class="nm-prop"/, "1-to-1 handoff renders carryable pixel prop");
+
+const bigMulti = renderFrame(bigBoard, 3, false);
+assert.match(bigMulti.svg, /class="sg-send"/, "Multi-recipient handoff renders corridor send paths");
+assert.match(bigMulti.svg, /class="nm-handoff-courier"/, "Multi-recipient handoff renders courier");
+console.log("PASS · 6-room 36-worker studio, room-unique sprites, palette variants, walking & courier handoffs");

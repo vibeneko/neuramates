@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Search,
   ListFilter,
@@ -13,6 +13,7 @@ import type { Board, Post, Member } from "../lib/types";
 import { mentioned, labels } from "../lib/types";
 import { stamp, threadsFor, visibleTeam, role, state } from "../lib/groups";
 import { Tile } from "./Bee";
+import { assignRosterAppearance } from "../lib/pixel-palette";
 
 export type Query = {
   name?: string;
@@ -257,6 +258,7 @@ export default function Feed({ board: b, zh, q, onMember, onSteer }: Props) {
         .filter(Boolean),
     ]),
   ];
+  const appearances = useMemo(() => assignRosterAppearance(b.members), [b.members]);
   return (
     <div className="boardPane">
       <div className="toolbar">
@@ -374,7 +376,7 @@ export default function Feed({ board: b, zh, q, onMember, onSteer }: Props) {
         </div>
       )}
       {named && <button className="conversationHead" onClick={() => onMember(named.name)}>
-        <Tile name={named.name} size={27} />
+        <Tile name={named.name} size={27} appearance={appearances.get(named.name)} />
         <span className="grow"><strong className="crop">@{named.name} · {role(named,zh)} · {state(named, zh)}</strong>
           <small className="crop">{named.task || named.brief}</small></span>
         <span>{t("成员详情","Profile")} ›</span>
@@ -409,7 +411,7 @@ export default function Feed({ board: b, zh, q, onMember, onSteer }: Props) {
                 aria-label={p.from}
                 onClick={() => onMember(p.from)}
               >
-                <Tile name={p.from} size={28} />
+                <Tile name={p.from} size={28} appearance={appearances.get(p.from)} />
               </button>
               <div className="grow">
                 <div className="metaLine">

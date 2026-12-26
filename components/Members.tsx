@@ -8,6 +8,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { Tile } from "./Bee";
+import { assignRosterAppearance } from "../lib/pixel-palette";
 import { role, state, plain, visibleTeam } from "../lib/groups";
 import type { Board, Member } from "../lib/types";
 export default function Members({
@@ -34,6 +35,7 @@ export default function Members({
       .toLowerCase()
       .includes(q.toLowerCase().replace(/^@/, "").trim());
   const team = visibleTeam(b).filter(matches);
+  const appearances = assignRosterAppearance(b.members);
   const retired = team.filter((m) => m.state === "retired");
   const workers = team.filter(
     (m) => m.state !== "retired" && m.role !== "coordinator",
@@ -49,7 +51,7 @@ export default function Members({
           className="memberRow"
           onClick={() => pick(open ? "" : m.name)}
         >
-          <Tile name={m.name} size={46} />
+          <Tile name={m.name} size={46} appearance={appearances.get(m.name)} />
           <div className="grow">
             <div className="row">
               <b>@{m.name}</b>
